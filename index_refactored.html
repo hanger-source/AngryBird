@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angry Birds: Enterprise Edition - Nonopanda vs New Enemies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .game-container {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        canvas {
+            display: block;
+            cursor: crosshair;
+        }
+        
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            z-index: 100;
+        }
+        
+        .loading-bar {
+            width: 300px;
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            transition: width 0.3s ease;
+        }
+        
+        .features-panel {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 300px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .features-panel h3 {
+            color: #1a1a2e;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .features-panel ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .features-panel li {
+            padding: 8px 0;
+            color: #333;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .features-panel li:last-child {
+            border-bottom: none;
+        }
+        
+        .features-panel li::before {
+            content: "✨ ";
+        }
+        
+        .controls-hint {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 30px;
+            border-radius: 30px;
+            color: #333;
+            font-size: 14px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .key {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin: 0 3px;
+            font-weight: bold;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="canvas" width="1200" height="900"></canvas>
+        <div class="loading-overlay" id="loadingOverlay">
+            <h2>Loading Game...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress" style="width: 0%"></div>
+            </div>
+            <p id="loadingText">0%</p>
+        </div>
+    </div>
+    
+    <div class="features-panel">
+        <h3>🎮 Enterprise Edition Features</h3>
+        <ul>
+            <li>ES6+ Modular Architecture</li>
+            <li>Fixed Timestep Physics (60 FPS)</li>
+            <li>Particle System with Pooling</li>
+            <li>Combo System with Multipliers</li>
+            <li>Achievement System</li>
+            <li>Advanced Audio Management</li>
+            <li>Trajectory Prediction</li>
+            <li>Spatial Hash Collision Detection</li>
+            <li>State Machine Pattern</li>
+            <li>Responsive UI System</li>
+        </ul>
+    </div>
+    
+    <div class="controls-hint">
+        <span class="key">P</span> Pause | 
+        <span class="key">M</span> Mute | 
+        <span class="key">R</span> Restart | 
+        <span class="key">B</span> Change BG |
+        Drag & Release to Launch!
+    </div>
+
+    <script type="module">
+        import { AngryBirdsGame } from './src/main.js';
+        
+        // Update loading progress
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const loadingProgress = document.getElementById('loadingProgress');
+        const loadingText = document.getElementById('loadingText');
+        
+        // Create game instance with custom config
+        window.game = new AngryBirdsGame('canvas', {
+            debug: false,
+            showTrain: true,
+            showSnow: false,
+            projectileType: 1,
+            scoreToGoldRatio: 6,
+            audio: {
+                musicVolume: 0.5,
+                sfxVolume: 0.8,
+                mute: false
+            },
+            physics: {
+                gravity: 9.8,
+                airResistance: 0.01
+            }
+        });
+        
+        // Hide loading overlay when game is ready
+        setTimeout(() => {
+            loadingOverlay.style.opacity = '0';
+            loadingOverlay.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                loadingOverlay.style.display = 'none';
+            }, 500);
+        }, 2000);
+    </script>
+</body>
+</html>
